@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="theme-color" content="#102e56" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>스마트 사진대지</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" href="assets/logo.svg" />
+    <link rel="apple-touch-icon" href="assets/icon-180.png" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="assets/icons.js"></script>
+    <script defer src="libs/pdf-lib.min.js"></script>
+    <script defer src="libs/fontkit.umd.min.js"></script>
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <button class="brand" data-a="home">
+          <img src="assets/logo.svg" alt="" width="39" />스마트 사진대지
+        </button>
+        <div class="row">
+          <span id="net"></span><button id="install" data-a="install">앱 설치</button>
+        </div>
+      </div>
+    </header>
+    <div id="updates" hidden></div>
+    <main id="app"><p>사진대지를 준비하고 있습니다.</p></main>
+    <dialog id="modal"></dialog>
+    <dialog id="busy" aria-live="polite"></dialog>
+    <div id="toast" role="status" hidden></div>
+    <input hidden type="file" accept="image/*" id="camera" capture="environment" />
+    <input hidden type="file" accept="image/*" multiple id="gallery" />
+    <input hidden type="file" accept="image/*" id="replace" />
+    <input hidden type="file" accept=".sheets,.seals" id="restore" />
+  </body>
+</html>
